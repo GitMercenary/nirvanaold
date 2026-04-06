@@ -3,11 +3,27 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 
+const DEFAULT_NAV_ITEMS = [
+  { label: 'Our Coffee', href: '#our-coffee' },
+  { label: 'The Estate', href: '#the-estate' },
+  { label: 'Traceability', href: '#traceability' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export const PAGE_NAV_ITEMS = [
+  { label: 'Offerings', href: '/offerings' },
+  { label: 'Our Story', href: '/about' },
+  { label: 'Estates', href: '/estates' },
+  { label: 'Roasted Supply', href: '/roasted-supply' },
+  { label: 'Contact', href: '/contact' },
+]
+
 interface NavigationProps {
   onSourceClick: () => void
+  navItems?: { label: string; href: string }[]
 }
 
-export default function Navigation({ onSourceClick }: NavigationProps) {
+export default function Navigation({ onSourceClick, navItems = DEFAULT_NAV_ITEMS }: NavigationProps) {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -18,8 +34,6 @@ export default function Navigation({ onSourceClick }: NavigationProps) {
     })
     return unsubscribe
   }, [scrollY])
-
-  const navLinks = ['Our Coffee', 'The Estate', 'Traceability', 'Contact']
 
   return (
     <>
@@ -36,27 +50,34 @@ export default function Navigation({ onSourceClick }: NavigationProps) {
           borderBottom: scrolled ? '1px solid rgba(242,242,243,0.06)' : 'none',
         }}
       >
-        {/* Wordmark */}
+        {/* Logo */}
         <a
           href="/"
           style={{
-            fontFamily: 'Playfair Display, Georgia, serif',
-            fontWeight: 700,
-            fontSize: '20px',
-            color: '#f2f2f3',
+            display: 'flex',
+            alignItems: 'center',
             textDecoration: 'none',
-            letterSpacing: '0.02em',
+            height: '40px',
           }}
         >
-          Caffeine Nirvana
+          <img
+            src="/logo/072 Caffine Nirvana Logo Final BW_page-0001.jpg"
+            alt="Caffeine Nirvana"
+            style={{
+              height: '100%',
+              width: 'auto',
+              maxWidth: '180px',
+              objectFit: 'contain',
+            }}
+          />
         </a>
 
         {/* Nav links + CTA — desktop only */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
+          {navItems.map((item) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase().replace(' ', '-')}`}
+              key={item.label}
+              href={item.href}
               style={{
                 fontFamily: 'DM Sans, system-ui, sans-serif',
                 fontSize: '13px',
@@ -69,7 +90,7 @@ export default function Navigation({ onSourceClick }: NavigationProps) {
               onMouseEnter={(e) => (e.currentTarget.style.color = '#f2f2f3')}
               onMouseLeave={(e) => (e.currentTarget.style.color = '#a4a2a2')}
             >
-              {link}
+              {item.label}
             </a>
           ))}
 
@@ -145,10 +166,10 @@ export default function Navigation({ onSourceClick }: NavigationProps) {
 
             {/* Nav links */}
             <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
-              {navLinks.map((link, i) => (
+              {navItems.map((item, i) => (
                 <motion.a
-                  key={link}
-                  href={`#${link.toLowerCase().replace(' ', '-')}`}
+                  key={item.label}
+                  href={item.href}
                   initial={{ opacity: 0, x: 24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.05 + i * 0.07 }}
@@ -165,7 +186,7 @@ export default function Navigation({ onSourceClick }: NavigationProps) {
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#da2233')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = '#f2f2f3')}
                 >
-                  {link}
+                  {item.label}
                 </motion.a>
               ))}
             </nav>

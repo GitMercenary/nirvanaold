@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Navigation from '@/components/Navigation'
+import Navigation, { PAGE_NAV_ITEMS } from '@/components/Navigation'
 import HeroSection from '@/components/HeroSection'
 import CredentialBar from '@/components/CredentialBar'
 import AtmosphereSelector from '@/components/AtmosphereSelector'
@@ -23,7 +23,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Navigation onSourceClick={() => setSourceFormOpen(true)} />
+      <Navigation onSourceClick={() => setSourceFormOpen(true)} navItems={PAGE_NAV_ITEMS} />
       <HeroSection
         onSourceClick={() => setSourceFormOpen(true)}
         onLearnClick={() => setLearnFormOpen(true)}
